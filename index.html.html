@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of Onwe Udochukwu Ominyi — Data Analyst, Business Intelligence and Statistical Analysis." />
+  <meta name="author" content="Onwe Udochukwu Ominyi" />
+  <meta name="keywords" content="Data Analyst, Business Intelligence, Power BI, SQL, Excel, R, Python, SPSS, Statistics" />
+  <meta property="og:title" content="Onwe Udochukwu Ominyi | Data Analyst & Business Intelligence" />
+  <meta property="og:description" content="Statistics-trained Data Analyst specialising in data analysis, business intelligence, statistical modelling and data visualisation." />
+  <title>Onwe Udochukwu Ominyi | Data Analyst & BI</title>
+
+  <style>
+    :root {
+      --bg: #f7f9fc;
+      --surface: #ffffff;
+      --surface-2: #eef3f8;
+      --text: #14213d;
+      --muted: #5d6b82;
+      --line: #dce4ee;
+      --primary: #12355b;
+      --primary-2: #1c5d99;
+      --accent: #0f8b8d;
+      --accent-soft: #dff4f2;
+      --shadow: 0 18px 45px rgba(20, 33, 61, .10);
+      --radius: 18px;
+      --max: 1160px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    .container { width: min(92%, var(--max)); margin-inline: auto; }
+
+    /* NAV */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(220,228,238,.85);
+    }
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      letter-spacing: -.03em;
+    }
+    .brand-mark {
+      width: 40px; height: 40px;
+      display: grid; place-items: center;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: 12px;
+      font-size: .85rem;
+    }
+    .brand-text span { display:block; color: var(--muted); font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+    .nav-links { display:flex; align-items:center; gap: 24px; }
+    .nav-links a { font-size:.92rem; font-weight:700; color:var(--muted); transition:.2s; }
+    .nav-links a:hover { color:var(--primary-2); }
+    .nav-cta {
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff !important;
+    }
+    .menu-btn {
+      display:none;
+      border:0;
+      background:var(--surface-2);
+      width:42px; height:42px;
+      border-radius:10px;
+      cursor:pointer;
+      font-size:1.25rem;
+    }
+
+    /* GENERAL */
+    section { padding: 100px 0; }
+    .eyebrow {
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      color:var(--accent);
+      font-size:.78rem;
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:.13em;
+      margin-bottom:14px;
+    }
+    .eyebrow::before {
+      content:"";
+      width:28px; height:2px;
+      background:var(--accent);
+    }
+    h1, h2, h3 { line-height:1.12; letter-spacing:-.035em; }
+    h2 { font-size:clamp(2rem, 4vw, 3rem); margin-bottom:16px; }
+    .section-intro { max-width:680px; color:var(--muted); font-size:1.03rem; }
+    .section-head { margin-bottom:44px; }
+
+    /* HERO */
+    .hero {
+      padding: 105px 0 85px;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(15,139,141,.12), transparent 30%),
+        radial-gradient(circle at 10% 10%, rgba(28,93,153,.10), transparent 28%);
+    }
+    .hero-grid {
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:70px;
+      align-items:center;
+    }
+    .hero h1 {
+      font-size:clamp(3rem, 7vw, 5.4rem);
+      max-width:820px;
+      margin-bottom:22px;
+    }
+    .hero h1 span { color:var(--primary-2); }
+    .hero-title {
+      font-size:clamp(1.15rem, 2vw, 1.45rem);
+      font-weight:800;
+      margin-bottom:18px;
+    }
+    .hero-copy { color:var(--muted); font-size:1.1rem; max-width:680px; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin:30px 0 25px; }
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:9px;
+      padding:13px 19px;
+      border-radius:11px;
+      font-weight:800;
+      border:1px solid transparent;
+      transition:.2s ease;
+    }
+    .btn-primary { background:var(--primary); color:#fff; }
+    .btn-primary:hover { transform:translateY(-2px); background:#0d2946; }
+    .btn-secondary { border-color:var(--line); background:#fff; color:var(--primary); }
+    .btn-secondary:hover { transform:translateY(-2px); box-shadow:var(--shadow); }
+    .tools { display:flex; flex-wrap:wrap; gap:9px; }
+    .pill {
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:7px 12px;
+      color:var(--muted);
+      font-weight:700;
+      font-size:.82rem;
+    }
+
+    .hero-card {
+      background:linear-gradient(150deg, var(--primary), #0b6470);
+      color:#fff;
+      border-radius:28px;
+      padding:30px;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-card::before, .hero-card::after {
+      content:"";
+      position:absolute;
+      border:1px solid rgba(255,255,255,.15);
+      border-radius:50%;
+    }
+    .hero-card::before { width:260px;height:260px;right:-120px;top:-110px; }
+    .hero-card::after { width:180px;height:180px;left:-100px;bottom:-80px; }
+    .profile-initials {
+      width:78px;height:78px;
+      border-radius:22px;
+      background:rgba(255,255,255,.12);
+      display:grid;place-items:center;
+      font-size:1.35rem;font-weight:900;
+      margin-bottom:50px;
+      border:1px solid rgba(255,255,255,.2);
+    }
+    .hero-card h3 { font-size:1.65rem; margin-bottom:10px; }
+    .hero-card p { color:rgba(255,255,255,.78); }
+    .stat-row { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:28px; }
+    .stat { background:rgba(255,255,255,.09); padding:15px; border-radius:13px; }
+    .stat strong { display:block; font-size:1.25rem; }
+    .stat span { color:rgba(255,255,255,.72); font-size:.75rem; }
+
+    /* ABOUT */
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:55px; align-items:start; }
+    .about-copy p + p { margin-top:16px; }
+    .about-card {
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:28px;
+      box-shadow:0 10px 35px rgba(20,33,61,.05);
+    }
+    .about-card h3 { margin-bottom:18px; font-size:1.25rem; }
+    .check-list { list-style:none; display:grid; gap:13px; }
+    .check-list li { display:flex; gap:11px; color:var(--muted); }
+    .check-list li::before { content:"✓"; color:var(--accent); font-weight:900; }
+
+    /* SERVICES */
+    .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+    .card {
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:25px;
+      transition:.25s;
+    }
+    .card:hover { transform:translateY(-5px); box-shadow:var(--shadow); }
+    .icon {
+      width:46px;height:46px;
+      display:grid;place-items:center;
+      border-radius:13px;
+      background:var(--accent-soft);
+      color:var(--accent);
+      font-weight:900;
+      margin-bottom:18px;
+    }
+    .card h3 { font-size:1.15rem; margin-bottom:9px; }
+    .card p { color:var(--muted); font-size:.92rem; }
+
+    /* PROJECTS */
+    .projects { background:#edf3f8; }
+    .project-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
+    .project {
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 8px 25px rgba(20,33,61,.04);
+    }
+    .project-visual {
+      min-height:210px;
+      background:
+        linear-gradient(135deg, rgba(18,53,91,.96), rgba(15,139,141,.9)),
+        repeating-linear-gradient(90deg, transparent 0 35px, rgba(255,255,255,.08) 36px 37px);
+      padding:25px;
+      display:flex;
+      align-items:flex-end;
+      position:relative;
+      color:#fff;
+    }
+    .dashboard-mini {
+      position:absolute;
+      right:25px; top:25px;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:7px;
+      width:58%;
+    }
+    .mini-box {
+      height:35px;
+      background:rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:6px;
+    }
+    .mini-chart {
+      grid-column:1 / -1;
+      height:80px;
+      background:linear-gradient(to top, rgba(255,255,255,.13), transparent);
+      border-bottom:2px solid rgba(255,255,255,.6);
+      clip-path:polygon(0 80%, 12% 68%, 24% 73%, 36% 42%, 49% 55%, 62% 30%, 75% 45%, 87% 15%, 100% 28%, 100% 100%, 0 100%);
+    }
+    .project-number { font-size:.78rem; font-weight:900; letter-spacing:.12em; opacity:.8; }
+    .project-body { padding:25px; }
+    .project-body h3 { font-size:1.45rem; margin:8px 0 10px; }
+    .project-body p { color:var(--muted); }
+    .tags { display:flex; flex-wrap:wrap; gap:7px; margin:17px 0; }
+    .tag { font-size:.73rem; font-weight:800; color:var(--primary-2); background:#edf5fb; padding:6px 9px; border-radius:7px; }
+    .project-link { color:var(--primary-2); font-weight:900; font-size:.9rem; }
+
+    /* SKILLS */
+    .skill-layout { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    .skill-box {
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:25px;
+    }
+    .skill-box h3 { margin-bottom:18px; font-size:1.15rem; }
+    .skill-item { margin-bottom:16px; }
+    .skill-label { display:flex; justify-content:space-between; gap:15px; margin-bottom:6px; font-size:.86rem; font-weight:800; }
+    .bar { height:8px; border-radius:99px; background:var(--surface-2); overflow:hidden; }
+    .fill { height:100%; border-radius:99px; background:linear-gradient(90deg,var(--primary),var(--accent)); }
+
+    /* EXPERIENCE */
+    .timeline { border-left:2px solid var(--line); padding-left:28px; display:grid; gap:30px; }
+    .timeline-item { position:relative; }
+    .timeline-item::before {
+      content:"";
+      position:absolute;
+      width:12px;height:12px;
+      background:var(--accent);
+      border:3px solid var(--bg);
+      border-radius:50%;
+      left:-36px; top:5px;
+    }
+    .timeline-item h3 { font-size:1.18rem; }
+    .timeline-item .date { color:var(--accent); font-size:.82rem; font-weight:800; margin:5px 0 8px; }
+    .timeline-item p { color:var(--muted); }
+
+    /* EDUCATION */
+    .edu-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    .edu-card {
+      background:var(--surface);
+      border:1px solid var(--line);
+      padding:25px;
+      border-radius:var(--radius);
+    }
+    .edu-card small { color:var(--accent); font-weight:800; }
+    .edu-card h3 { margin:7px 0; font-size:1.25rem; }
+    .edu-card p { color:var(--muted); }
+
+    /* CONTACT */
+    .contact-wrap {
+      background:linear-gradient(135deg, var(--primary), #0b6470);
+      color:#fff;
+      border-radius:28px;
+      padding:50px;
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:40px;
+      align-items:center;
+    }
+    .contact-wrap .eyebrow { color:#8fe0d6; }
+    .contact-wrap .eyebrow::before { background:#8fe0d6; }
+    .contact-wrap h2 { margin-bottom:12px; }
+    .contact-wrap p { color:rgba(255,255,255,.75); max-width:650px; }
+    .contact-links { display:grid; gap:11px; }
+    .contact-link {
+      padding:14px 16px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:12px;
+      font-weight:800;
+      transition:.2s;
+    }
+    .contact-link:hover { background:rgba(255,255,255,.15); }
+
+    /* FOOTER */
+    footer { padding:35px 0; border-top:1px solid var(--line); background:#fff; }
+    .footer-row { display:flex; justify-content:space-between; gap:20px; align-items:center; }
+    footer p { color:var(--muted); font-size:.85rem; }
+    .socials { display:flex; gap:15px; color:var(--primary-2); font-weight:800; font-size:.88rem; }
+
+    /* REVEAL */
+    .reveal { opacity:0; transform:translateY(20px); transition:opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity:1; transform:none; }
+
+    /* RESPONSIVE */
+    @media (max-width: 980px) {
+      .hero-grid, .two-col, .contact-wrap { grid-template-columns:1fr; }
+      .cards { grid-template-columns:repeat(2,1fr); }
+      .hero-card { max-width:600px; }
+      .project-grid, .skill-layout, .edu-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width: 760px) {
+      section { padding:75px 0; }
+      .nav-links {
+        display:none;
+        position:absolute;
+        top:76px; left:4%; right:4%;
+        background:#fff;
+        border:1px solid var(--line);
+        border-radius:14px;
+        padding:14px;
+        box-shadow:var(--shadow);
+        flex-direction:column;
+        align-items:stretch;
+      }
+      .nav-links.open { display:flex; }
+      .nav-links a { padding:11px; }
+      .nav-cta { text-align:center; }
+      .menu-btn { display:block; }
+      .hero { padding-top:75px; }
+      .hero h1 { font-size:clamp(2.7rem, 14vw, 4rem); }
+      .cards { grid-template-columns:1fr; }
+      .stat-row { grid-template-columns:1fr; }
+      .contact-wrap { padding:30px 24px; }
+      .footer-row { flex-direction:column; align-items:flex-start; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="#home" aria-label="Shalom Analyst home">
+      <div class="brand-mark">SO</div>
+      <div class="brand-text">
+        Shalom Analyst
+        <span>Data &amp; Business Intelligence</span>
+      </div>
+    </a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#services">What I Do</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <div class="eyebrow">Data • Insights • Decisions</div>
+        <h1>Onwe Udochukwu <span>Ominyi</span></h1>
+        <p class="hero-title">Data Analyst | Business Intelligence | Statistical Analysis</p>
+        <p class="hero-copy">
+          I transform raw data into meaningful insights, interactive dashboards
+          and evidence-based recommendations that support better decisions.
+        </p>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="#projects">View My Projects →</a>
+          <!-- Replace the href below with your real CV file when ready -->
+          <a class="btn btn-secondary" href="resume/Onwe-Udochukwu-Ominyi-CV.pdf" download>Download CV ↓</a>
+        </div>
+
+        <div class="tools" aria-label="Core tools">
+          <span class="pill">Power BI</span>
+          <span class="pill">SQL</span>
+          <span class="pill">Excel</span>
+          <span class="pill">R</span>
+          <span class="pill">Python</span>
+          <span class="pill">SPSS</span>
+        </div>
+      </div>
+
+      <div class="hero-card reveal">
+        <div class="profile-initials">OUO</div>
+        <h3>Statistics-trained analyst</h3>
+        <p>
+          Combining statistical thinking, business intelligence and financial
+          analytics to turn data into useful information.
+        </p>
+
+        <div class="stat-row">
+          <div class="stat">
+            <strong>6+</strong>
+            <span>Core analytical tools</span>
+          </div>
+          <div class="stat">
+            <strong>3+</strong>
+            <span>Analytics domains</span>
+          </div>
+          <div class="stat">
+            <strong>MSc</strong>
+            <span>Financial Engineering</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container two-col">
+      <div class="reveal">
+        <div class="section-head">
+          <div class="eyebrow">About Me</div>
+          <h2>Turning data into useful decisions.</h2>
+        </div>
+
+        <div class="about-copy">
+          <p>
+            I am a Statistics-trained Data Analyst with experience in statistical
+            analysis, research data analysis, data visualisation, financial
+            reporting and data collection.
+          </p>
+          <p>
+            My analytical toolkit includes Excel, Power BI, SQL, R, Python and
+            SPSS. I enjoy cleaning data, exploring patterns, building useful
+            visualisations and communicating findings clearly.
+          </p>
+          <p>
+            I am also pursuing an MSc in Financial Engineering at WorldQuant
+            University, strengthening my quantitative, financial and analytical
+            capabilities.
+          </p>
+        </div>
+      </div>
+
+      <div class="about-card reveal">
+        <h3>What I bring to a team</h3>
+        <ul class="check-list">
+          <li>Strong statistical foundation and analytical thinking.</li>
+          <li>Advanced Excel and practical reporting experience.</li>
+          <li>Power BI dashboard and data visualisation capability.</li>
+          <li>SQL foundation for querying and analysing structured data.</li>
+          <li>R, Python and SPSS for statistical and exploratory analysis.</li>
+          <li>Research, data collection and M&amp;E-oriented experience.</li>
+          <li>Interest in financial and business analytics.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">What I Do</div>
+        <h2>Analytics that answer real questions.</h2>
+        <p class="section-intro">
+          I combine technical analysis with clear communication so that data
+          becomes useful to the people making decisions.
+        </p>
+      </div>
+
+      <div class="cards">
+        <article class="card reveal">
+          <div class="icon">01</div>
+          <h3>Data Analysis</h3>
+          <p>Cleaning, exploring and analysing datasets to identify patterns, trends and actionable insights.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="icon">02</div>
+          <h3>Business Intelligence</h3>
+          <p>Interactive dashboards and reports using Power BI, Excel, Power Query and data modelling.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="icon">03</div>
+          <h3>Statistical Analysis</h3>
+          <p>Regression, ANOVA, correlation, hypothesis testing, time-series analysis and statistical modelling.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="icon">04</div>
+          <h3>Financial Analytics</h3>
+          <p>Financial and operational data analysis, reporting, performance evaluation and decision support.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="projects" id="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Featured Projects</div>
+        <h2>Selected analytical work.</h2>
+        <p class="section-intro">
+          These projects demonstrate my approach to data preparation, analysis,
+          modelling, visualisation and communicating findings.
+        </p>
+      </div>
+
+      <div class="project-grid">
+
+        <article class="project reveal">
+          <div class="project-visual">
+            <div class="dashboard-mini" aria-hidden="true">
+              <div class="mini-box"></div><div class="mini-box"></div><div class="mini-box"></div>
+              <div class="mini-chart"></div>
+            </div>
+            <div>
+              <div class="project-number">PROJECT 01</div>
+              <h3>Sales Performance &amp; BI Dashboard</h3>
+            </div>
+          </div>
+          <div class="project-body">
+            <p>
+              A business intelligence project designed to explore sales,
+              revenue, product, customer and regional performance.
+            </p>
+            <div class="tags">
+              <span class="tag">Power BI</span>
+              <span class="tag">SQL</span>
+              <span class="tag">Excel</span>
+              <span class="tag">DAX</span>
+            </div>
+            <a class="project-link" href="https://github.com/Shalomudochi/sales-performance-bi-dashboard" target="_blank" rel="noopener">View project repository →</a>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-visual">
+            <div class="dashboard-mini" aria-hidden="true">
+              <div class="mini-box"></div><div class="mini-box"></div><div class="mini-box"></div>
+              <div class="mini-chart"></div>
+            </div>
+            <div>
+              <div class="project-number">PROJECT 02</div>
+              <h3>Financial Performance Dashboard</h3>
+            </div>
+          </div>
+          <div class="project-body">
+            <p>
+              A finance-focused dashboard analysing revenue, expenses,
+              budgets, actual performance, variance and profitability.
+            </p>
+            <div class="tags">
+              <span class="tag">Power BI</span>
+              <span class="tag">Excel</span>
+              <span class="tag">DAX</span>
+              <span class="tag">Finance</span>
+            </div>
+            <a class="project-link" href="#" onclick="projectMessage(event,'Financial Performance Dashboard')">Project details →</a>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-visual">
+            <div class="dashboard-mini" aria-hidden="true">
+              <div class="mini-box"></div><div class="mini-box"></div><div class="mini-box"></div>
+              <div class="mini-chart"></div>
+            </div>
+            <div>
+              <div class="project-number">PROJECT 03</div>
+              <h3>ANN vs Multiple Linear Regression</h3>
+            </div>
+          </div>
+          <div class="project-body">
+            <p>
+              Statistical modelling project comparing Multiple Linear
+              Regression and Artificial Neural Network performance.
+            </p>
+            <div class="tags">
+              <span class="tag">R</span>
+              <span class="tag">Regression</span>
+              <span class="tag">ANN</span>
+              <span class="tag">MSE</span>
+              <span class="tag">RMSE</span>
+            </div>
+            <a class="project-link" href="#" onclick="projectMessage(event,'ANN vs Multiple Linear Regression')">Project details →</a>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-visual">
+            <div class="dashboard-mini" aria-hidden="true">
+              <div class="mini-box"></div><div class="mini-box"></div><div class="mini-box"></div>
+              <div class="mini-chart"></div>
+            </div>
+            <div>
+              <div class="project-number">PROJECT 04</div>
+              <h3>Nigeria Agricultural/Economic Analysis</h3>
+            </div>
+          </div>
+          <div class="project-body">
+            <p>
+              Analytical work exploring agricultural or economic indicators
+              using statistical and data-analysis techniques.
+            </p>
+            <div class="tags">
+              <span class="tag">R</span>
+              <span class="tag">Python</span>
+              <span class="tag">Statistics</span>
+              <span class="tag">Visualisation</span>
+            </div>
+            <a class="project-link" href="#" onclick="projectMessage(event,'Nigeria Agricultural/Economic Analysis')">Project details →</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Technical Skills</div>
+        <h2>Tools I use to work with data.</h2>
+        <p class="section-intro">
+          Skill levels shown here are a current self-assessment and will be
+          updated as the portfolio projects and 50-day job plan progress.
+        </p>
+      </div>
+
+      <div class="skill-layout">
+        <div class="skill-box reveal">
+          <h3>Analytics &amp; BI</h3>
+
+          <div class="skill-item">
+            <div class="skill-label"><span>Microsoft Excel</span><span>Advanced</span></div>
+            <div class="bar"><div class="fill" style="width:90%"></div></div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-label"><span>R</span><span>Advanced</span></div>
+            <div class="bar"><div class="fill" style="width:88%"></div></div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-label"><span>Power BI</span><span>Developing</span></div>
+            <div class="bar"><div class="fill" style="width:72%"></div></div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-label"><span>SQL</span><span>Developing</span></div>
+            <div class="bar"><div class="fill" style="width:60%"></div></div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-label"><span>Python</span><span>Intermediate</span></div>
+            <div class="bar"><div class="fill" style="width:67%"></div></div>
+          </div>
+        </div>
+
+        <div class="skill-box reveal">
+          <h3>Statistics &amp; Research</h3>
+
+          <div class="skill-item">
+            <div class="skill-label"><span>SPSS</span><span>Strong</span></div>
+            <div class="bar"><div class="fill" style="width:86%"></div></div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-label"><span>Statistical Analysis</span><span>Advanced</span></div>
+            <div class="bar"><div class="fill" style="width:91%"></div></div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-label"><span>Regression &amp; Modelling</span><span>Advanced</span></div>
+            <div class="bar"><div class="fill" style="width:88%"></div></div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-label"><span>Data Collection</span><span>Strong</span></div>
+            <div class="bar"><div class="fill" style="width:82%"></div></div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-label"><span>M&amp;E / Research Data</span><span>Strong</span></div>
+            <div class="bar"><div class="fill" style="width:80%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="container two-col">
+      <div class="reveal">
+        <div class="section-head">
+          <div class="eyebrow">Experience</div>
+          <h2>Experience across data, finance and research.</h2>
+          <p class="section-intro">
+            My experience combines analytical work with finance, data
+            collection, research and education.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline reveal">
+        <div class="timeline-item">
+          <h3>Research Data Analysis</h3>
+          <div class="date">Research &amp; Statistical Analysis</div>
+          <p>
+            Supported research data analysis and interpretation using tools
+            including SPSS, R, Excel, Power BI and Python, applying statistical
+            methods to research questions.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Finance / Administrative Experience</h3>
+          <div class="date">Financial Reporting &amp; Administration</div>
+          <p>
+            Worked with financial records, reporting, documentation and
+            administrative processes, developing practical exposure to
+            finance-related data.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>DataForce — Data Assistant</h3>
+          <div class="date">Data Validation &amp; Classification</div>
+          <p>
+            Performed data-related tasks including classification and
+            validation within a structured platform environment.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Academic Tutoring &amp; Teaching</h3>
+          <div class="date">Mathematics, Statistics &amp; Technical Education</div>
+          <p>
+            Developed experience communicating technical concepts clearly to
+            students across secondary and university-level learning.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Education</div>
+        <h2>Academic foundation.</h2>
+      </div>
+
+      <div class="edu-grid">
+        <article class="edu-card reveal">
+          <small>CURRENT</small>
+          <h3>MSc Financial Engineering</h3>
+          <p>WorldQuant University</p>
+          <p>Quantitative finance, financial markets and analytical modelling.</p>
+        </article>
+
+        <article class="edu-card reveal">
+          <small>COMPLETED</small>
+          <h3>B.Sc. Statistics</h3>
+          <p>Michael Okpara University of Agriculture, Umudike</p>
+          <p>Strong foundation in statistics, quantitative analysis and research methodology.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Certifications</div>
+        <h2>Continuous professional development.</h2>
+      </div>
+
+      <div class="cards">
+        <article class="card reveal">
+          <div class="icon">01</div>
+          <h3>Data Analytics Essentials</h3>
+          <p>Cisco Networking Academy</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon">02</div>
+          <h3>Applied Data Science Lab</h3>
+          <p>WorldQuant University</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon">03</div>
+          <h3>Foundations of Financial Engineering</h3>
+          <p>WorldQuant University</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon">04</div>
+          <h3>Project Management</h3>
+          <p>Project Management Institute</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-wrap reveal">
+        <div>
+          <div class="eyebrow">Let's Connect</div>
+          <h2>Have a data problem to solve?</h2>
+          <p>
+            I am open to opportunities in Data Analytics, Business Intelligence,
+            Reporting, Research Analytics, M&amp;E/Data Analysis and Financial
+            Data Analysis.
+          </p>
+
+          <div class="actions">
+            
+            <a class="btn btn-secondary" href="mailto:shalomudochi1@gmail.com">Email Me →</a>
+          </div>
+        </div>
+
+        <div class="contact-links">
+          
+          <a class="contact-link" href="https://www.linkedin.com/in/udochukwu-onwe-487917295" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="contact-link" href="https://github.com/Shalomudochi" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="contact-link" href="mailto:shalomudochi1@gmail.com">shalomudochi1@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container footer-row">
+    <p>© <span id="year"></span> Onwe Udochukwu Ominyi. All rights reserved.</p>
+    <div class="socials">
+      <a href="#home">Shalom Analyst</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile navigation
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinks = document.getElementById("navLinks");
+
+  menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("open");
+  });
+
+  document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => navLinks.classList.remove("open"));
+  });
+
+  // Reveal-on-scroll animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+  // Footer year
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Temporary project handler
+  function projectMessage(event, projectName) {
+    event.preventDefault();
+    alert(projectName + "\\n\\nThe detailed project page will be added when the project is completed.");
+  }
+</script>
+
+</body>
+</html>
